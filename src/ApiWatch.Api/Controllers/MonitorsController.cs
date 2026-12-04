@@ -1,0 +1,82 @@
+﻿using ApiWatch.Application.Monitors;
+using ApiWatch.Application.Monitors.Dtos;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ApiWatch.Api.Controllers
+{
+    [ApiController]
+    [Route("api/monitors")]
+    public sealed class MonitorsController : ControllerBase
+    {
+        private readonly IMonitorService _monitorService;
+
+        public MonitorsController(IMonitorService monitorService)
+        {
+            _monitorService = monitorService;
+        }
+
+        [HttpGet]
+        [ProducesResponseType<IReadOnlyList<MonitorResponse>>(StatusCodes.Status200OK)]
+        public async Task<ActionResult<IReadOnlyList<MonitorResponse>>> GetAll(CancellationToken cancellationToken)
+        {
+            var monitors = await _monitorService.GetAllAsync(cancellationToken);
+            return Ok(monitors);
+        }
+
+        [HttpGet("{id:guid}")]
+        [ProducesResponseType<MonitorResponse>(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<MonitorResponse>> GetById(Guid id, CancellationToken cancellationToken)
+        {
+            var monitor = await _monitorService.GetByIdAsync(id, cancellationToken);
+
+            if (monitor is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(monitor);
+        }
+
+        [HttpPost]
+        [ProducesResponseType<MonitorResponse>(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<MonitorResponse>> Create(CreateMonitorRequest request, CancellationToken cancellationToken)
+        {
+            var monitor = await _monitorService.CreateAsync(request, cancellationToken);
+
+            return CreatedAtAction(nameof(GetById), new { id = monitor.Id }, monitor);
+        }
+
+        [HttpPut("{id:guid}")]
+        [ProducesResponseType<MonitorResponse>(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<MonitorResponse>> Update(Guid id, UpdateMonitorRequest request, CancellationToken cancellationToken)
+        {
+            var monitor = await _monitorService.UpdateAsync(id, request, cancellationToken);
+
+            if (monitor is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(monitor);
+        }
+
+        [HttpDelete("{id:guid}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+        {
+            var deleted = await _monitorService.DeleteAsync(id, cancellationToken);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
+    }
+}

@@ -1,6 +1,37 @@
 @ApiWatch.Api_HostAddress = http://localhost:5250
+@monitorId = 01a240b2-7fd3-72b7-b142-034622c98e6e
 
-GET {{ApiWatch.Api_HostAddress}}/weatherforecast/
+### Tüm monitörler
+GET {{ApiWatch.Api_HostAddress}}/api/monitors
 Accept: application/json
 
-###
+### Monitör oluştur
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "JSONPlaceholder Post 1",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "method": 1,
+  "intervalSeconds": 300,
+  "timeoutMs": 5000
+}
+
+### Tek monitör
+GET {{ApiWatch.Api_HostAddress}}/api/monitors/{{monitorId}}
+
+### Güncelle (kapat)
+PUT {{ApiWatch.Api_HostAddress}}/api/monitors/{{monitorId}}
+Content-Type: application/json
+
+{
+  "name": "JSONPlaceholder Post 1",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "method": 1,
+  "intervalSeconds": 600,
+  "timeoutMs": 5000,
+  "enabled": false
+}
+
+### Sil
+DELETE {{ApiWatch.Api_HostAddress}}/api/monitors/{{monitorId}}

@@ -1,4 +1,6 @@
-﻿using ApiWatch.Infrastructure.Persistence;
+﻿using ApiWatch.Application.Monitors;
+using ApiWatch.Infrastructure.Monitors;
+using ApiWatch.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +20,8 @@ namespace ApiWatch.Infrastructure
                 throw new InvalidOperationException("'DefaultConnection' connection string bulunamadı.");
             }
             services.AddDbContext<ApiWatchDbContext>(options => options.UseNpgsql(connectionString));
+            services.AddSingleton(TimeProvider.System);
+            services.AddScoped<IMonitorService, MonitorService>();
 
             return services;
 
