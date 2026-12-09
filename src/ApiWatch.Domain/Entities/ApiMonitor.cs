@@ -4,6 +4,8 @@ namespace ApiWatch.Domain.Entities
 {
     public class ApiMonitor
     {
+        public const int NameMaxLength = 200;
+        public const int UrlMaxLength = 2048;
         public Guid Id { get; set; }
         public Guid OrganizationId{ get; set; }
         public string Name { get; set; } = string.Empty;

@@ -1,7 +1,7 @@
 ﻿using ApiWatch.Application.Monitors;
 using ApiWatch.Application.Monitors.Dtos;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-
 namespace ApiWatch.Api.Controllers
 {
     [ApiController]
@@ -40,9 +40,19 @@ namespace ApiWatch.Api.Controllers
 
         [HttpPost]
         [ProducesResponseType<MonitorResponse>(StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<MonitorResponse>> Create(CreateMonitorRequest request, CancellationToken cancellationToken)
+        [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<MonitorResponse>> Create(
+          CreateMonitorRequest request,
+          [FromServices] IValidator<CreateMonitorRequest> validator,
+          CancellationToken cancellationToken)
         {
+            var validation = await validator.ValidateAsync(request, cancellationToken);
+
+            if (!validation.IsValid)
+            {
+                return ValidationProblem(new ValidationProblemDetails(validation.ToDictionary()));
+            }
+
             var monitor = await _monitorService.CreateAsync(request, cancellationToken);
 
             return CreatedAtAction(nameof(GetById), new { id = monitor.Id }, monitor);
@@ -50,10 +60,21 @@ namespace ApiWatch.Api.Controllers
 
         [HttpPut("{id:guid}")]
         [ProducesResponseType<MonitorResponse>(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<MonitorResponse>> Update(Guid id, UpdateMonitorRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<MonitorResponse>> Update(
+             Guid id,
+             UpdateMonitorRequest request,
+             [FromServices] IValidator<UpdateMonitorRequest> validator,
+             CancellationToken cancellationToken)
         {
+            var validation = await validator.ValidateAsync(request, cancellationToken);
+
+            if (!validation.IsValid)
+            {
+                return ValidationProblem(new ValidationProblemDetails(validation.ToDictionary()));
+            }
+
             var monitor = await _monitorService.UpdateAsync(id, request, cancellationToken);
 
             if (monitor is null)

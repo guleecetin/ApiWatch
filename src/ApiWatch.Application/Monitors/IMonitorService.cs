@@ -8,7 +8,7 @@ namespace ApiWatch.Application.Monitors
     public interface IMonitorService
     {
 
-        Task<IReadOnlyList<MonitorResponse>> GetAllAsync(CancellationToken cancelletionToken);
+        Task<IReadOnlyList<MonitorResponse>> GetAllAsync(CancellationToken cancellationToken);
         Task<MonitorResponse?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
         Task<MonitorResponse> CreateAsync(CreateMonitorRequest request, CancellationToken cancellationToken);
         Task<MonitorResponse?> UpdateAsync(Guid id, UpdateMonitorRequest request, CancellationToken cancellationToken);

@@ -35,3 +35,17 @@ Content-Type: application/json
 
 ### Sil
 DELETE {{ApiWatch.Api_HostAddress}}/api/monitors/{{monitorId}}
+
+
+
+### Hatalı monitör (400 dönmeli)
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "",
+  "url": "selam",
+  "method": 99,
+  "intervalSeconds": -5,
+  "timeoutMs": 5000
+}

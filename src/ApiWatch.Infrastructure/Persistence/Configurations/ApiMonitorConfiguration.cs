@@ -16,7 +16,7 @@ namespace ApiWatch.Infrastructure.Persistence.Configurations
 
             builder.Property(x => x.Url)
                 .IsRequired()
-                .HasMaxLength(2048);
+                .HasMaxLength(ApiMonitor.UrlMaxLength);
 
             builder.HasIndex(x => new { x.Enabled, x.NextRunAt });
             builder.HasIndex(x => x.OrganizationId);
