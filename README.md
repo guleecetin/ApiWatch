@@ -199,7 +199,7 @@ ApiWatch/
 - [x] DTO'lar ve `IMonitorService`
 - [x] `MonitorsController`: CRUD uçları
 - [x] FluentValidation ile girdi doğrulama
-- [ ] Global exception middleware ve ProblemDetails (RFC 9457)
+- [x] Global exception middleware ve ProblemDetails (RFC 9457)
 
 **Aşama 2: Worker**
 
