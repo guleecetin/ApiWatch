@@ -1,4 +1,5 @@
 ﻿using ApiWatch.Application.Monitors;
+using ApiWatch.Application.Monitors.Checks;
 using ApiWatch.Infrastructure.Monitors;
 using ApiWatch.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,13 @@ namespace ApiWatch.Infrastructure
             services.AddDbContext<ApiWatchDbContext>(options => options.UseNpgsql(connectionString));
             services.AddSingleton(TimeProvider.System);
             services.AddScoped<IMonitorService, MonitorService>();
+
+            services.AddHttpClient(HttpMonitorChecker.HttpClientName, client =>
+            {
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("ApiWatch/1.0");
+                client.Timeout = Timeout.InfiniteTimeSpan;
+            });
+            services.AddSingleton<IMonitorChecker, HttpMonitorChecker>();
 
             return services;
 
