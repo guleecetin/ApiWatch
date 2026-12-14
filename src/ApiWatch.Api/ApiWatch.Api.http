@@ -49,3 +49,40 @@ Content-Type: application/json
   "intervalSeconds": -5,
   "timeoutMs": 5000
 }
+
+
+### Bozuk 1: Olmayan sayfa
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "Olmayan sayfa",
+  "url": "https://jsonplaceholder.typicode.com/olmayan-sayfa",
+  "method": 1,
+  "intervalSeconds": 60,
+  "timeoutMs": 5000
+}
+
+### Bozuk 2: Çok yavaş site
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "Yavaş site",
+  "url": "https://httpbin.org/delay/5",
+  "method": 1,
+  "intervalSeconds": 60,
+  "timeoutMs": 2000
+}
+
+### Bozuk 3: Olmayan adres
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "Olmayan adres",
+  "url": "https://bu-adres-yok.invalid",
+  "method": 1,
+  "intervalSeconds": 60,
+  "timeoutMs": 5000
+}
