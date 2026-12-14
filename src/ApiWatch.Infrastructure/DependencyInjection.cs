@@ -30,6 +30,7 @@ namespace ApiWatch.Infrastructure
                 client.Timeout = Timeout.InfiniteTimeSpan;
             });
             services.AddSingleton<IMonitorChecker, HttpMonitorChecker>();
+            services.AddScoped<IDueMonitorProcessor, DueMonitorProcessor>();
 
             return services;
 
