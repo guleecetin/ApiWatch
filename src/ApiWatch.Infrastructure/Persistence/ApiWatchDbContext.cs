@@ -9,6 +9,7 @@ namespace ApiWatch.Infrastructure.Persistence
         {
         }
             public DbSet<ApiMonitor> Monitors => Set<ApiMonitor>();
+        public DbSet<MonitorExecution> Executions => Set<MonitorExecution>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

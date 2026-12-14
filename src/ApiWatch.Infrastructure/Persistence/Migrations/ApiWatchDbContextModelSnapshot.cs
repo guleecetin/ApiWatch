@@ -67,6 +67,48 @@ namespace ApiWatch.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Monitors", (string)null);
                 });
+
+            modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorExecution", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("DurationMs")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("MonitorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("StatusCode")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MonitorId", "StartedAt")
+                        .IsDescending(false, true);
+
+                    b.ToTable("MonitorExecutions", (string)null);
+                });
+
+            modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorExecution", b =>
+                {
+                    b.HasOne("ApiWatch.Domain.Entities.ApiMonitor", null)
+                        .WithMany()
+                        .HasForeignKey("MonitorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }
