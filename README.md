@@ -203,9 +203,9 @@ ApiWatch/
 
 **Aşama 2: Worker**
 
-- [ ] `BackgroundService` döngüsü ve `IServiceScopeFactory` ile scoped servis kullanımı
-- [ ] `IHttpClientFactory` ile istek, timeout ve `CancellationToken`
-- [ ] Kontrol sonuçlarının kaydı (`Executions`) ve geçmiş endpoint'i
+- [x] `BackgroundService` döngüsü ve `IServiceScopeFactory` ile scoped servis kullanımı
+- [x] `IHttpClientFactory` ile istek, timeout ve `CancellationToken`
+- [x] Kontrol sonuçlarının kaydı (`Executions`) ve geçmiş endpoint'i
 
 **Aşama 3: Assertion motoru**
 

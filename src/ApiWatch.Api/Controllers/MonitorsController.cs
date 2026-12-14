@@ -99,5 +99,25 @@ namespace ApiWatch.Api.Controllers
 
             return NoContent();
         }
+
+        [HttpGet("{id:guid}/executions")]
+        [ProducesResponseType<IReadOnlyList<MonitorExecutionResponse>>(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<IReadOnlyList<MonitorExecutionResponse>>> GetExecutions(
+    Guid id,
+    [FromQuery] int limit = 50,
+    CancellationToken cancellationToken = default)
+        {
+            limit = Math.Clamp(limit, 1, 100);
+
+            var executions = await _monitorService.GetExecutionsAsync(id, limit, cancellationToken);
+
+            if (executions is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(executions);
+        }
     }
 }

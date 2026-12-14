@@ -98,6 +98,32 @@ namespace ApiWatch.Infrastructure.Monitors
             return affectedRows > 0;
         }
 
+
+        public async Task<IReadOnlyList<MonitorExecutionResponse>?> GetExecutionsAsync(Guid monitorId, int limit, CancellationToken cancellationToken)
+        {
+            var monitorExists = await _db.Monitors
+                .AnyAsync(m => m.Id == monitorId, cancellationToken);
+
+            if (!monitorExists)
+            {
+                return null;
+            }
+
+            return await _db.Executions
+                .AsNoTracking()
+                .Where(e => e.MonitorId == monitorId)
+                .OrderByDescending(e => e.StartedAt)
+                .Take(limit)
+                .Select(e => new MonitorExecutionResponse(
+                    e.Id,
+                    e.StartedAt,
+                    e.DurationMs,
+                    e.StatusCode,
+                    e.IsSuccess,
+                    e.ErrorMessage))
+                .ToListAsync(cancellationToken);
+        }
+
         private static MonitorResponse ToResponse(ApiMonitor m) => new(
             m.Id,
             m.Name,

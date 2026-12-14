@@ -13,6 +13,7 @@ namespace ApiWatch.Application.Monitors
         Task<MonitorResponse> CreateAsync(CreateMonitorRequest request, CancellationToken cancellationToken);
         Task<MonitorResponse?> UpdateAsync(Guid id, UpdateMonitorRequest request, CancellationToken cancellationToken);
         Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken);
+        Task<IReadOnlyList<MonitorExecutionResponse>?> GetExecutionsAsync(Guid monitorId, int limit, CancellationToken cancellationToken);
 
     }
 }

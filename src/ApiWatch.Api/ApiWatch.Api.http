@@ -86,3 +86,12 @@ Content-Type: application/json
   "intervalSeconds": 60,
   "timeoutMs": 5000
 }
+
+### Monitör geçmişi
+GET {{ApiWatch.Api_HostAddress}}/api/monitors/01a274b1-3775-7a77-9aef-036a3e8776bc/executions
+
+### Monitör geçmişi (son 1 kayıt)
+GET {{ApiWatch.Api_HostAddress}}/api/monitors/01a274b1-3775-7a77-9aef-036a3e8776bc/executions?limit=1
+
+### Olmayan monitörün geçmişi (404 dönmeli)
+GET {{ApiWatch.Api_HostAddress}}/api/monitors/00000000-0000-0000-0000-000000000001/executions
