@@ -19,17 +19,20 @@ namespace ApiWatch.Infrastructure.Monitors
 
         public async Task<IReadOnlyList<MonitorResponse>> GetAllAsync(CancellationToken cancellationToken)
         {
-            return await _db.Monitors
+            var monitors = await _db.Monitors
                 .AsNoTracking()
+                .Include(m => m.Assertions)
                 .OrderBy(m => m.CreatedAt)
-                .Select(m => ToResponse(m))
                 .ToListAsync(cancellationToken);
+
+            return monitors.Select(ToResponse).ToList();
         }
 
         public async Task<MonitorResponse?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
         {
             var monitor = await _db.Monitors
                 .AsNoTracking()
+                .Include(m => m.Assertions)
                 .FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
 
             return monitor is null ? null : ToResponse(monitor);
@@ -50,7 +53,8 @@ namespace ApiWatch.Infrastructure.Monitors
                 TimeoutMs = request.TimeoutMs,
                 Enabled = true,
                 NextRunAt = now,
-                CreatedAt = now
+                CreatedAt = now,
+                Assertions = ToAssertionEntities(request.Assertions)
             };
 
             _db.Monitors.Add(monitor);
@@ -62,6 +66,7 @@ namespace ApiWatch.Infrastructure.Monitors
         public async Task<MonitorResponse?> UpdateAsync(Guid id, UpdateMonitorRequest request, CancellationToken cancellationToken)
         {
             var monitor = await _db.Monitors
+                .Include(m => m.Assertions)
                 .FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
 
             if (monitor is null)
@@ -77,7 +82,8 @@ namespace ApiWatch.Infrastructure.Monitors
             monitor.IntervalSeconds = request.IntervalSeconds;
             monitor.TimeoutMs = request.TimeoutMs;
             monitor.Enabled = request.Enabled;
-
+            monitor.Assertions.Clear();
+            monitor.Assertions.AddRange(ToAssertionEntities(request.Assertions));
             // Kapalı bir monitör tekrar açıldıysa beklemeden hemen çalışsın
             if (!wasEnabled && request.Enabled)
             {
@@ -123,16 +129,36 @@ namespace ApiWatch.Infrastructure.Monitors
                     e.ErrorMessage))
                 .ToListAsync(cancellationToken);
         }
-
         private static MonitorResponse ToResponse(ApiMonitor m) => new(
-            m.Id,
-            m.Name,
-            m.Url,
-            m.Method,
-            m.IntervalSeconds,
-            m.TimeoutMs,
-            m.Enabled,
-            m.NextRunAt,
-            m.CreatedAt);
+    m.Id,
+    m.Name,
+    m.Url,
+    m.Method,
+    m.IntervalSeconds,
+    m.TimeoutMs,
+    m.Enabled,
+    m.NextRunAt,
+    m.CreatedAt,
+    m.Assertions.Select(ToAssertionResponse).ToList());
+
+        private static AssertionResponse ToAssertionResponse(MonitorAssertion a) => new(
+            a.Id,
+            a.Type,
+            a.JsonPath,
+            a.Operator,
+            a.ExpectedValue);
+
+        private static List<MonitorAssertion> ToAssertionEntities(IReadOnlyList<AssertionRequest>? requests) =>
+            requests?
+                .Select(r => new MonitorAssertion
+                {
+                    Type = r.Type,
+                    JsonPath = r.JsonPath?.Trim(),
+                    Operator = r.Operator,
+                    ExpectedValue = r.ExpectedValue.Trim()
+                })
+                .ToList()
+            ?? new List<MonitorAssertion>();
+
     }
 }

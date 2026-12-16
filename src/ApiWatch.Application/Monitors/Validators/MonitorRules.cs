@@ -9,6 +9,7 @@ namespace ApiWatch.Application.Monitors.Validators
         public const int MaxIntervalSeconds = 86_400;
         public const int MinTimeoutMs = 1_000;
         public const int MaxTimeoutMs = 30_000;
+        public const int MaxAssertions = 10;
 
         public static IRuleBuilderOptions<T, string> MonitorName<T>(this IRuleBuilder<T, string> rule) =>
             rule.NotEmpty()

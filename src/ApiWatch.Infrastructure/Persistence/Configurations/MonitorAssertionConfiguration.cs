@@ -19,7 +19,7 @@ namespace ApiWatch.Infrastructure.Persistence.Configurations
                 .HasMaxLength(MonitorAssertion.ExpectedValueMaxLength);
 
             builder.HasOne<ApiMonitor>()
-                .WithMany()
+                .WithMany(m => m.Assertions)
                 .HasForeignKey(x => x.MonitorId)
                 .OnDelete(DeleteBehavior.Cascade);
         }

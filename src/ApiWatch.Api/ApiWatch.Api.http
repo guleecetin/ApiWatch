@@ -95,3 +95,37 @@ GET {{ApiWatch.Api_HostAddress}}/api/monitors/01a274b1-3775-7a77-9aef-036a3e8776
 
 ### Olmayan monitörün geçmişi (404 dönmeli)
 GET {{ApiWatch.Api_HostAddress}}/api/monitors/00000000-0000-0000-0000-000000000001/executions
+
+  
+### Kurallı monitör
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "Kurallı monitör",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "method": 1,
+  "intervalSeconds": 60,
+  "timeoutMs": 5000,
+  "assertions": [
+    { "type": 1, "operator": 1, "expectedValue": "200" },
+    { "type": 2, "operator": 4, "expectedValue": "800" },
+    { "type": 3, "jsonPath": "$.userId", "operator": 1, "expectedValue": "1" }
+  ]
+}
+
+### Hatalı kurallar (400 dönmeli)
+POST {{ApiWatch.Api_HostAddress}}/api/monitors
+Content-Type: application/json
+
+{
+  "name": "Hatalı kurallar",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "method": 1,
+  "intervalSeconds": 60,
+  "timeoutMs": 5000,
+  "assertions": [
+    { "type": 1, "operator": 1, "expectedValue": "merhaba" },
+    { "type": 3, "operator": 1, "expectedValue": "1" }
+  ]
+}

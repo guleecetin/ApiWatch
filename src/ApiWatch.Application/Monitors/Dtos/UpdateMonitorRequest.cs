@@ -9,7 +9,8 @@ namespace ApiWatch.Application.Monitors.Dtos
         HttpMethodType Method,
         int IntervalSeconds,
         int TimeoutMs,
-        bool Enabled
+        bool Enabled,
+        IReadOnlyList<AssertionRequest>? Assertions
         );
    
 }

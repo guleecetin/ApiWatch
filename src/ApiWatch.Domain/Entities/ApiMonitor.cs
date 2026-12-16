@@ -16,6 +16,7 @@ namespace ApiWatch.Domain.Entities
         public bool Enabled { get; set; }
         public DateTimeOffset NextRunAt { get; set; }
         public DateTimeOffset CreatedAt { get; set; }
+        public List<MonitorAssertion> Assertions { get; set; } = new();
 
 
     }

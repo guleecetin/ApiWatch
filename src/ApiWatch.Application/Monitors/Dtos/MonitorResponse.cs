@@ -12,6 +12,7 @@ namespace ApiWatch.Application.Monitors.Dtos
         int TimeoutMs,
         bool Enabled,
         DateTimeOffset NextRunAt,
-        DateTimeOffset CreatedAt
+        DateTimeOffset CreatedAt,
+        IReadOnlyList<AssertionResponse> Assertions
         );
 }

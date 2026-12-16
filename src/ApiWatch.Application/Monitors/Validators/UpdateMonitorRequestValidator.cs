@@ -12,6 +12,12 @@ namespace ApiWatch.Application.Monitors.Validators
             RuleFor(x => x.Method).IsInEnum();
             RuleFor(x => x.IntervalSeconds).MonitorInterval();
             RuleFor(x => x.TimeoutMs).MonitorTimeout();
+            RuleFor(x => x.Assertions)
+    .Must(list => list is null || list.Count <= MonitorRules.MaxAssertions)
+    .WithMessage($"Bir monitöre en fazla {MonitorRules.MaxAssertions} kural eklenebilir.");
+
+            RuleForEach(x => x.Assertions)
+                .SetValidator(new AssertionRequestValidator());
         }
     }
 }
