@@ -68,6 +68,37 @@ namespace ApiWatch.Infrastructure.Persistence.Migrations
                     b.ToTable("Monitors", (string)null);
                 });
 
+            modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorAssertion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ExpectedValue")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("JsonPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("MonitorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Operator")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MonitorId");
+
+                    b.ToTable("MonitorAssertions", (string)null);
+                });
+
             modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorExecution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -99,6 +130,15 @@ namespace ApiWatch.Infrastructure.Persistence.Migrations
                         .IsDescending(false, true);
 
                     b.ToTable("MonitorExecutions", (string)null);
+                });
+
+            modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorAssertion", b =>
+                {
+                    b.HasOne("ApiWatch.Domain.Entities.ApiMonitor", null)
+                        .WithMany()
+                        .HasForeignKey("MonitorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ApiWatch.Domain.Entities.MonitorExecution", b =>

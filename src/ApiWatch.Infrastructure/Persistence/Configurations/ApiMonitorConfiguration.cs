@@ -12,7 +12,7 @@ namespace ApiWatch.Infrastructure.Persistence.Configurations
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Name)
                 .IsRequired()
-                .HasMaxLength(200);
+                .HasMaxLength(ApiMonitor.NameMaxLength);
 
             builder.Property(x => x.Url)
                 .IsRequired()
